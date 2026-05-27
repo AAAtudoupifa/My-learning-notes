@@ -1,0 +1,129 @@
+1.基础配置
+# 设置用户名邮箱（全局仅一次）
+git config --global user.name "用户名"
+git config --global user.email "邮箱"
+# 查看配置
+git config --global --list
+
+2.仓库配置
+# 本地新建git仓库
+git init
+# 克隆远程仓库到本地
+git clone 仓库地址
+
+3.文件操作
+# 查看文件状态
+git status
+# 添加单个文件到暂存区
+git add 文件名
+# 添加所有修改文件到暂存区
+git add .
+# 提交到本地仓库（带备注）
+git commit -m "提交说明"
+#文件编辑的话用vim就行
+4.分支操作
+# 查看所有分支
+git branch
+# 创建新分支
+git branch 分支名
+# 切换到指定分支
+git checkout 分支名
+# 创建并直接切换到新分支
+git checkout -b 分支名
+# 合并分支到当前分支
+git merge 分支名
+# 删除本地分支
+git branch -d 分支名
+git branch -D 分支名 强制删除
+
+5.远程仓库操作（gitee/github创建远程仓库）
+# 关联远程仓库
+git remote add origin 远程仓库地址（地址用SSH不是https）
+# 查看远程关联
+git remote -v
+# 推送到远程分支
+git push origin 分支名
+# 拉取远程最新代码
+git pull origin 分支名
+（pull=fetch＋merge拉取后合并）
+6.撤销操作
+# 撤销工作区修改（未add）
+git checkout -- 文件名
+# 撤销暂存区（已add未commit）
+git reset HEAD 文件名
+# 版本回退到上一版本
+git reset --hard HEAD^
+# 回退到指定commit版本
+git reset --hard 版本号
+
+7.查看修改日志
+# 查看提交日志
+git log
+
+8.工作流程图
+
+9.gitignore文件（豆包提供，可直接粘贴）
+# 系统文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE 配置
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.project
+.c9/
+.factorypath
+.springBeans
+.sts-cache
+
+# 编译输出 / 缓存
+bin/
+obj/
+build/
+dist/
+out/
+target/
+logs/
+log/
+tmp/
+temp/
+
+# 依赖包
+node_modules/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# 可执行文件
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.class
+
+# 环境配置
+.env
+.env.local
+.env.development
+.env.production
+
+# 压缩包
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# 其他
+*.swp
+*.swo
+10.为常用指令配置别名
+若使用bash，则在～/.bashrc文件夹（没有的话创建一个）里复制：
+echo "alias git-log='git log --pretty=oneline --all --graph --abbrev-commit'" >> ~/.bashrc
+source ~/.bashrc
+就把后面一大串指令转成了git-log
